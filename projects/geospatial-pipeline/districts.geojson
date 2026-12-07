@@ -1,0 +1,293 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.51,
+          40.964
+        ]
+      },
+      "properties": {
+        "id": "TUR061001",
+        "district": "Akçaabat",
+        "population": 131162,
+        "distance_km": 21.898
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.965,
+          40.751
+        ]
+      },
+      "properties": {
+        "id": "TUR061002",
+        "district": "Araklı",
+        "population": 49230,
+        "distance_km": 24.09
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.921,
+          40.841
+        ]
+      },
+      "properties": {
+        "id": "TUR061003",
+        "district": "Arsin",
+        "population": 31493,
+        "distance_km": 15.359
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.197,
+          41.014
+        ]
+      },
+      "properties": {
+        "id": "TUR061004",
+        "district": "Beşikdüzü",
+        "population": 23246,
+        "distance_km": 48.713
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.2,
+          40.779
+        ]
+      },
+      "properties": {
+        "id": "TUR061007",
+        "district": "Dernekpazarı",
+        "population": 3717,
+        "distance_km": 39.79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.392,
+          40.866
+        ]
+      },
+      "properties": {
+        "id": "TUR061008",
+        "district": "Düzköy",
+        "population": 13105,
+        "distance_km": 30.801
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.423,
+          40.774
+        ]
+      },
+      "properties": {
+        "id": "TUR061009",
+        "district": "Hayrat",
+        "population": 7410,
+        "distance_km": 58.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.108,
+          40.708
+        ]
+      },
+      "properties": {
+        "id": "TUR061010",
+        "district": "Köprübaşı",
+        "population": 4271,
+        "distance_km": 36.504
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.535,
+          40.761
+        ]
+      },
+      "properties": {
+        "id": "TUR061011",
+        "district": "Maçka",
+        "population": 24931,
+        "distance_km": 23.997
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.262,
+          40.872
+        ]
+      },
+      "properties": {
+        "id": "TUR061012",
+        "district": "Of",
+        "population": 43591,
+        "distance_km": 42.828
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.755,
+          40.898
+        ]
+      },
+      "properties": {
+        "id": "TUR061013",
+        "district": "Ortahisar",
+        "population": 335116,
+        "distance_km": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.073,
+          40.825
+        ]
+      },
+      "properties": {
+        "id": "TUR061014",
+        "district": "Sürmene",
+        "population": 25281,
+        "distance_km": 28.01
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.286,
+          40.851
+        ]
+      },
+      "properties": {
+        "id": "TUR061016",
+        "district": "Tonya",
+        "population": 13332,
+        "distance_km": 39.877
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.319,
+          41.006
+        ]
+      },
+      "properties": {
+        "id": "TUR061017",
+        "district": "Vakfıkebir",
+        "population": 27278,
+        "distance_km": 38.619
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.836,
+          40.839
+        ]
+      },
+      "properties": {
+        "id": "TUR061018",
+        "district": "Yomra",
+        "population": 51660,
+        "distance_km": 9.463
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.413,
+          41.038
+        ]
+      },
+      "properties": {
+        "id": "TUR061005",
+        "district": "Çarşıbaşı",
+        "population": 15004,
+        "distance_km": 32.718
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.263,
+          40.652
+        ]
+      },
+      "properties": {
+        "id": "TUR061006",
+        "district": "Çaykara",
+        "population": 12921,
+        "distance_km": 50.847
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.194,
+          40.878
+        ]
+      },
+      "properties": {
+        "id": "TUR061015",
+        "district": "Şalpazarı",
+        "population": 10575,
+        "distance_km": 47.332
+      }
+    }
+  ]
+}

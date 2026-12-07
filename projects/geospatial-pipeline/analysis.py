@@ -34,3 +34,48 @@ ax.set(xlabel='Longitude (°E)',ylabel='Latitude (°N)',title='District represen
 fig,ax=plt.subplots(figsize=(9,6)); r=ranked.sort_values('population_2025'); ax.barh(r.district,r.population_2025,color='#187c83'); ax.set(xlabel='Population (2025)',title='Population distribution across 18 districts'); ax.grid(axis='x',alpha=.2); fig.tight_layout(); fig.savefig(P/'population.png',dpi=180); plt.close(fig)
 fig,ax=plt.subplots(figsize=(8,5)); ax.scatter(d.distance_km,d.population_2025,color='#187c83'); ax.set(xlabel='Geodesic distance from Ortahisar point (km)',ylabel='District population',title='Population and distance from Ortahisar'); ax.grid(alpha=.2); fig.tight_layout(); fig.savefig(P/'distance.png',dpi=180); plt.close(fig)
 print(ranked.head(3).to_string(index=False)); print(bands.to_string(index=False)); print(box.to_string(index=False)); print(d.loc[d.distance_km.idxmax()].to_dict()); print('total',d.population_2025.sum(),'top2 share',ranked.head(2).share_pct.sum())
+# Population and distance correlation analysis
+
+x = d["distance_km"]
+y = d["population_2025"]
+
+pearson = x.corr(y)
+spearman = x.rank().corr(y.rank())
+
+print("\n--- Correlation Analysis ---")
+print(f"Pearson: {pearson:.4f}")
+print(f"Spearman: {spearman:.4f}")
+
+fig, ax = plt.subplots(figsize=(9, 6))
+
+ax.scatter(x, y, color="steelblue")
+
+for row in d.itertuples():
+    ax.annotate(
+        row.district,
+        (row.distance_km, row.population_2025),
+        fontsize=8
+    )
+
+ax.set_xlabel("Distance from Ortahisar (km)")
+ax.set_ylabel("Population (2025)")
+ax.set_title("Population vs. Geodesic Distance")
+ax.grid(alpha=0.3)
+
+fig.tight_layout()
+fig.savefig(P / "correlation.png", dpi=300)
+plt.close(fig)
+# Sensitivity analysis excluding Ortahisar
+
+subset = d[d["district"] != "Ortahisar"]
+
+x2 = subset["distance_km"]
+y2 = subset["population_2025"]
+
+pearson2 = x2.corr(y2)
+spearman2 = x2.rank().corr(y2.rank())
+
+print("\n--- Sensitivity Analysis ---")
+print(f"Districts: {len(subset)}")
+print(f"Pearson: {pearson2:.4f}")
+print(f"Spearman: {spearman2:.4f}")

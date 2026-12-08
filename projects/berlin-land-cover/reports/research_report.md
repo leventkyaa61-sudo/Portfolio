@@ -143,11 +143,11 @@ The study demonstrates a reproducible Python-based workflow integrating satellit
 
 SVM achieved higher reference agreement in the initial experiment. However, substantial class-specific area differences highlight the need for improved temporal information and independent reference data.
 
-## 8. AI Assistance and Reproducibility
+## 8. Reproducibility
 
-ChatGPT assisted with workflow development, Python code generation, troubleshooting, interpretation of results, preliminary orthophoto labeling and report drafting.
+The author contributed to the Python implementation and executed the analyses locally using real satellite and geospatial datasets. Scripts, numerical outputs and maps document the workflow.
 
-The workflow was executed locally using real satellite and geospatial datasets. Python scripts, numerical outputs and generated maps document the computational process.
+AI tools supported workflow and code development, troubleshooting, results interpretation, preliminary orthophoto labeling and report drafting.
 
 ## 9. References
 

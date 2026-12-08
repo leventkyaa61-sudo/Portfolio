@@ -1,0 +1,13 @@
+Component,Model,Velocity_mm_year
+East_mm,Linear,0.986581602570035
+East_mm,Seasonal,0.9816657586580602
+East_mm,Offsets,1.5848538580115639
+East_mm,Filtered,1.5909817832317747
+North_mm,Linear,11.835855820870394
+North_mm,Seasonal,11.837012472637802
+North_mm,Offsets,11.423701138903679
+North_mm,Filtered,11.422682134264303
+Up_mm,Linear,-1.4902943312207724
+Up_mm,Seasonal,-1.4847472611877999
+Up_mm,Offsets,-1.8789526214634102
+Up_mm,Filtered,-1.8756512392649187

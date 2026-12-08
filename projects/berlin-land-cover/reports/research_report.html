@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Berlin Land Cover Research Report</title>
+<style>
+@page {
+    size: A4;
+    margin: 18mm;
+}
+body {
+    font-family: Georgia, serif;
+    max-width: 850px;
+    margin: 40px auto;
+    color: #243447;
+    font-size: 12pt;
+    line-height: 1.6;
+}
+h1 {
+    font-size: 25pt;
+    color: #17354a;
+}
+h2 {
+    font-size: 18pt;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 8px;
+}
+h3 {
+    font-size: 14pt;
+}
+img {
+    display: block;
+    max-width: 100%;
+    max-height: 210mm;
+    object-fit: contain;
+    margin: 20px auto;
+    break-inside: avoid;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    break-inside: avoid;
+}
+th, td {
+    border: 1px solid #cccccc;
+    padding: 8px;
+}
+th {
+    background: #e6edf3;
+}
+h1, h2, h3 {
+    break-after: avoid;
+}
+.cover {
+    text-align: center;
+    padding-top: 100px;
+    break-after: page;
+}
+@media print {
+    body {
+        margin: 0;
+    }
+}
+@media print {
+@page { size:A4; margin:18mm 18mm 19mm; @bottom-center { content: counter(page) " / " counter(pages); font:9pt sans-serif; color:#526471; } }
+body {margin:0; font-size:10.8pt; line-height:1.40; max-width:none;} .cover {padding-top:32mm;} .cover img {max-height:108mm;} img {max-height:112mm; max-width:100%; margin:8px auto;} p {orphans:3;widows:3;} h1,h2,h3 {break-after:avoid;} h1 {font-size:23pt;} h2 {font-size:16pt;} h3 {font-size:13pt;} table {font-size:10pt;}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+<h1>BERLIN LAND COVER CLASSIFICATION</h1>
+<h2>Remote Sensing & Machine Learning</h2>
+
+<p>Sentinel-2 | Random Forest | SVM</p>
+
+<img src="../maps/berlin_final_comparison.png">
+
+<h3>Academic Research Portfolio</h3>
+
+<p>Geomatics Engineering<br>
+Earth Observation & Geospatial Data Science</p>
+</div>
+
+<h1>Machine Learning-Based Land Cover Classification Using Sentinel-2 Imagery</h1>
+<h2>A Comparative Study of Random Forest and Support Vector Machine in Berlin, Germany</h2>
+<h2>Abstract</h2>
+<p>This study investigates supervised machine learning for urban land cover classification in Berlin, Germany, using Sentinel-2 Level-2A imagery acquired on 17 June 2021. Five spectral bands and three spectral indices were used to train Random Forest and Support Vector Machine classifiers.</p>
+<p>A spatially separated sampling strategy generated 15,000 training samples and 7,500 test samples using ESA WorldCover 2021 labels. Random Forest and SVM achieved reference agreement rates of 80.09% and 81.81%, respectively. An exploratory assessment using aerial orthophotos yielded 86.67% agreement for both models across 30 interpretable samples.</p>
+<p>The results demonstrate the potential and limitations of single-date satellite imagery for urban land cover mapping.</p>
+<h2>1. Introduction</h2>
+<p>Urban land cover classification supports environmental monitoring, spatial planning and sustainable urban development. Satellite remote sensing and machine learning provide methods for mapping heterogeneous urban environments.</p>
+<p>This study compares Random Forest and SVM classifiers and investigates their ability to distinguish five major land cover classes.</p>
+<h2>2. Study Area and Data</h2>
+<p>Berlin, Germany, was selected as the study area, covering approximately 890.67 square kilometres.</p>
+<p>The datasets included:</p>
+<ul>
+<li>Five Sentinel-2B Level-2A scenes</li>
+<li>ESA WorldCover 2021 v200</li>
+<li>Official Berlin administrative boundaries</li>
+<li>Berlin DOP20RGBI 2021 orthophotos</li>
+</ul>
+<p>Approximately 3.8 GB of satellite data were collected.</p>
+<h2>3. Methodology</h2>
+<h3>3.1 Image Preprocessing</h3>
+<p>Satellite scenes were reprojected to WGS 84 / UTM Zone 33N (EPSG:32633), mosaicked and clipped to the administrative boundary.</p>
+<p>Scene Classification Layer values 4, 5 and 6 were retained. Valid pixels represented 97.83% of the study area.</p>
+<p>A common 10 m grid was used. The original 20 m SWIR band was resampled using nearest-neighbour interpolation.</p>
+<p><img alt="Sentinel-2 RGB composite" src="../maps/berlin_rgb.png" /></p>
+<h3>3.2 Spectral Feature Extraction</h3>
+<p>Eight input features were used:</p>
+<p>Blue, Green, Red, NIR, SWIR, NDVI, NDWI and NDBI.</p>
+<p>Reflectance values were calculated using a quantification factor of 10,000. Product metadata indicated processing baseline 03.00.</p>
+<p><img alt="NDVI" src="../maps/berlin_ndvi.png" />
+<img alt="NDWI" src="../maps/berlin_ndwi.png" />
+<img alt="NDBI" src="../maps/berlin_ndbi.png" /></p>
+<h3>3.3 Spatial Sampling</h3>
+<p>The study area was divided into 2 km spatial blocks.</p>
+<p>Training and testing blocks were separated, with 100 m exclusion buffers along block boundaries.</p>
+<p>Five classes were retained:</p>
+<ul>
+<li>Tree cover</li>
+<li>Grassland</li>
+<li>Cropland</li>
+<li>Built-up</li>
+<li>Water</li>
+</ul>
+<p>Each class contributed 3,000 training and 1,500 testing samples. No training and testing blocks overlapped.</p>
+<h3>3.4 Machine Learning</h3>
+<p>Random Forest was configured with 300 decision trees, square-root feature selection and a minimum leaf size of two.</p>
+<p>SVM used an RBF kernel, C=10 and standardized input features.</p>
+<p>Both classifiers were evaluated using the same spatially separated test dataset.</p>
+<h2>4. Results</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Random Forest</th>
+<th style="text-align: right;">SVM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference agreement</td>
+<td style="text-align: right;">80.09%</td>
+<td style="text-align: right;">81.81%</td>
+</tr>
+<tr>
+<td>Cohen's Kappa</td>
+<td style="text-align: right;">0.7512</td>
+<td style="text-align: right;">0.7727</td>
+</tr>
+<tr>
+<td>Macro F1</td>
+<td style="text-align: right;">0.8017</td>
+<td style="text-align: right;">0.8187</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Random Forest confusion matrix" src="../maps/rf_confusion_matrix.png" />
+<img alt="SVM confusion matrix" src="../maps/svm_confusion_matrix.png" />
+<img alt="Random Forest feature importance" src="../maps/rf_feature_importance.png" /></p>
+<p>SWIR showed the highest impurity-based feature importance in the Random Forest model.</p>
+<p>SVM was selected for full-area classification based on the observed test results.</p>
+<p>A total of 8,713,189 valid pixels were classified.</p>
+<p><img alt="Final classification comparison" src="../maps/berlin_final_comparison.png" /></p>
+<p>Across 8,698,011 comparable pixels, SVM and WorldCover exhibited 77.75% map agreement.</p>
+<p><img alt="Land cover area comparison" src="../maps/landcover_comparison.png" /></p>
+<h2>5. Orthophoto-Based Pilot Assessment</h2>
+<p>Fifty additional locations were randomly selected from testing blocks, excluding the original test sample locations.</p>
+<p>High-resolution orthophotos were interpreted with AI assistance without consulting model predictions.</p>
+<p>Twenty ambiguous samples were excluded. Both classifiers agreed with the proposed labels for 26 of the remaining 30 samples.</p>
+<p>Pilot agreement: 86.67%.
+Cohen's Kappa: 0.7861.</p>
+<p>These results are exploratory and do not constitute a comprehensive independent accuracy assessment.</p>
+<h2>6. Discussion</h2>
+<p>SVM achieved slightly higher agreement with WorldCover than Random Forest.</p>
+<p>The classification underestimated tree cover and overestimated grassland and cropland relative to WorldCover.</p>
+<p>Possible explanations include class-balanced sampling, spectral similarities, mixed urban pixels and the use of single-date imagery.</p>
+<p>The main limitations are:</p>
+<ul>
+<li>Dependence on WorldCover-derived training labels.</li>
+<li>Single-date Sentinel-2 imagery.</li>
+<li>Lack of hyperparameter optimization.</li>
+<li>Resampling of the original 20 m SWIR band.</li>
+<li>Exclusion of bare ground and wetland classes.</li>
+<li>Limited orthophoto sample size.</li>
+<li>Seasonal differences between satellite and aerial imagery.</li>
+<li>AI-assisted reference interpretation without independent expert verification.</li>
+</ul>
+<p>Balanced test agreement should not be interpreted as area-weighted citywide accuracy. Model selection and evaluation used the same held-out test dataset.</p>
+<p>Future research could investigate multi-temporal imagery, additional spectral bands, spatial cross-validation and expert-verified reference samples.</p>
+<h2>7. Conclusion</h2>
+<p>The study demonstrates a reproducible Python-based workflow integrating satellite data acquisition, geospatial preprocessing, spectral analysis, supervised machine learning and exploratory validation.</p>
+<p>SVM achieved higher reference agreement in the initial experiment. However, substantial class-specific area differences highlight the need for improved temporal information and independent reference data.</p>
+<h2>8. AI Assistance and Reproducibility</h2>
+<p>ChatGPT assisted with workflow development, Python code generation, troubleshooting, interpretation of results, preliminary orthophoto labeling and report drafting.</p>
+<p>The workflow was executed locally using real satellite and geospatial datasets. Python scripts, numerical outputs and generated maps document the computational process.</p>
+<h2>9. References</h2>
+<ol>
+<li>
+<p>Copernicus. Sentinel-2 Products.
+   https://sentiwiki.copernicus.eu/web/s2-products</p>
+</li>
+<li>
+<p>Zanaga et al. (2022). ESA WorldCover 10 m 2021 v200.
+   https://doi.org/10.5281/zenodo.7254221</p>
+</li>
+<li>
+<p>Roberts et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography.
+   https://doi.org/10.1111/ecog.02881</p>
+</li>
+<li>
+<p>Geoportal Berlin. Digital Orthophotos 2021 (DOP20RGBI).
+   https://gdi.berlin.de/services/wms/dop_2021</p>
+</li>
+<li>
+<p>Microsoft Planetary Computer.
+   https://planetarycomputer.microsoft.com/</p>
+</li>
+</ol>
+</body>
+</html>

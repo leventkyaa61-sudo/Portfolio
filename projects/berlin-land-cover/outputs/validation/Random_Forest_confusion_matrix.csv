@@ -1,0 +1,6 @@
+,Tree cover,Grassland,Cropland,Built-up,Water
+Tree cover,15,0,0,0,0
+Grassland,0,0,1,0,0
+Cropland,0,0,1,0,0
+Built-up,0,1,2,9,0
+Water,0,0,0,0,1

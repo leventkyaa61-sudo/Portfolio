@@ -313,13 +313,17 @@ print("\nModel comparison files saved successfully.")
 
 # Extended discontinuity model
 
-# Read unique event dates from the downloaded ANKR subset.
-event_rows = pd.read_csv("ANKR_Events.txt", sep=r"\s+", header=None,
-                         usecols=[0, 1], names=["station", "event"])
-event_dates = sorted({
-    pd.to_datetime(value, format="%y%b%d").strftime("%Y-%m-%d")
-    for value in event_rows.loc[event_rows["station"] == "ANKR", "event"]
-})
+event_dates = [
+    "1999-08-17",
+    "1999-11-12",
+    "2000-06-06",
+    "2000-07-04",
+    "2002-02-03",
+    "2007-12-20",
+    "2007-12-26",
+    "2008-05-06",
+    "2017-06-24"
+]
 
 steps = [
     (dates >= event).astype(float)
@@ -328,13 +332,7 @@ steps = [
 
 X_full = np.column_stack([X] + steps)
 
-# NGL MIDAS columns 9–11: velocities; 12–14: uncertainties, m/year.
-midas_rows = [line.split() for line in open("ANKR_MIDAS.txt", encoding="utf-8")
-              if line.split() and line.split()[0] == "ANKR"]
-if len(midas_rows) != 1:
-    raise ValueError("Expected exactly one ANKR MIDAS record")
-reference = np.asarray(midas_rows[0][8:11], dtype=float) * 1000
-reference_se = np.asarray(midas_rows[0][11:14], dtype=float) * 1000
+reference = [1.957, 11.177, -1.105]
 
 print("\nExtended Model Results:")
 
@@ -556,32 +554,3 @@ pd.DataFrame(
     columns=["Component", "Model", "RMSE_mm"]
 ).to_csv("final_rmse_comparison.csv", index=False)
 
-
-# Final model and reference comparison (all five models)
-comparison = pd.read_csv("model_comparison.csv")
-extra = []
-for component, ref in zip(components, reference):
-    y = df[component].to_numpy()
-    b5 = np.linalg.lstsq(X_final, y, rcond=None)[0]
-    extra.extend([[component, "Extended", b5[1]],
-                  [component, "MIDAS", ref]])
-comparison = pd.concat([comparison, pd.DataFrame(
-    extra, columns=comparison.columns)], ignore_index=True)
-comparison.to_csv("velocity_comparison_all.csv", index=False)
-
-fig, axes = plt.subplots(1, 3, figsize=(15, 5))
-for ax, component in zip(axes, components):
-    sub = comparison[comparison["Component"] == component]
-    bars = ax.bar(sub["Model"], sub["Velocity_mm_year"],
-                  color=["gray", "royalblue", "orange",
-                         "seagreen", "purple", "slategray"])
-    ax.bar_label(bars, fmt="%.3f", padding=3, fontsize=8)
-    ax.set_title(component.replace("_mm", ""))
-    ax.set_ylabel("Velocity (mm/year)")
-    ax.tick_params(axis="x", rotation=45)
-    ax.grid(axis="y", alpha=0.3)
-    ax.margins(y=0.2)
-fig.suptitle("ANKR | Five velocity models and MIDAS (IGS20)")
-fig.tight_layout()
-fig.savefig("ANKR_All_Models.png", dpi=300)
-plt.close(fig)

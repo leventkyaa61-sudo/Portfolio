@@ -1,0 +1,95 @@
+{
+  "scope": "Packaged binary data and JSON; original source GeoTIFFs not supplied for independent rerun.",
+  "png_layers_verified": 15,
+  "binary_layers_checked": 12,
+  "common_pixels": 303210,
+  "temporal_checks": [
+    {
+      "layer": "delta_ndvi_2019_2023",
+      "valid_pixels": 303210,
+      "max_absolute_difference": 0.0,
+      "mean": -0.0037468045484274626,
+      "category_counts": [
+        22726,
+        256581,
+        23903
+      ]
+    },
+    {
+      "layer": "delta_ndvi_2023_2025",
+      "valid_pixels": 303210,
+      "max_absolute_difference": 0.0,
+      "mean": 0.028764275833964348,
+      "category_counts": [
+        12959,
+        262528,
+        27723
+      ]
+    },
+    {
+      "layer": "delta_ndvi_2019_2025",
+      "valid_pixels": 303210,
+      "max_absolute_difference": 0.0,
+      "mean": 0.025017471984028816,
+      "category_counts": [
+        16296,
+        251000,
+        35914
+      ]
+    },
+    {
+      "layer": "delta_ndbi_2019_2023",
+      "valid_pixels": 303210,
+      "max_absolute_difference": 0.0,
+      "mean": -0.03690262883901596,
+      "category_counts": [
+        37938,
+        253255,
+        12017
+      ]
+    },
+    {
+      "layer": "delta_ndbi_2023_2025",
+      "valid_pixels": 303210,
+      "max_absolute_difference": 0.0,
+      "mean": 0.019108429551124573,
+      "category_counts": [
+        10220,
+        270339,
+        22651
+      ]
+    },
+    {
+      "layer": "delta_ndbi_2019_2025",
+      "valid_pixels": 303210,
+      "max_absolute_difference": 0.0,
+      "mean": -0.017794201150536537,
+      "category_counts": [
+        31482,
+        254628,
+        17100
+      ]
+    }
+  ],
+  "annual_statistics_checked": 6,
+  "example_pixel": {
+    "row": 501,
+    "column": 337,
+    "values": {
+      "ndvi_2019": 0.45143774151802063,
+      "ndvi_2023": 0.4965839982032776,
+      "ndvi_2025": 0.4795558452606201,
+      "ndbi_2019": 0.04251822456717491,
+      "ndbi_2023": 0.023004699498414993,
+      "ndbi_2025": 0.04297057166695595
+    }
+  },
+  "nodata_example": {
+    "row": 298,
+    "column": 331,
+    "2019": "NoData",
+    "2023_ndvi": 0.20761427283287048,
+    "2023_ndbi": 0.04333414137363434,
+    "2025": "NoData"
+  }
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="js/statistics.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script src="js/pixel_query.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darmstadt | Earth Observation Explorer</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+:root {
+    --bg: #101e2b;
+    --panel: #192c3b;
+    --accent: #8cddd0;
+    --text: #edf4f5;
+    --muted: #adc2cb;
+    --border: #34505d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    min-height: 75vh;
+}
+
+aside {
+    background: var(--panel);
+    padding: 22px;
+    border-right: 1px solid var(--border);
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 18px 0 7px;
+}
+
+select, button {
+    width: 100%;
+    padding: 11px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    margin-top: 20px;
+    color: var(--accent);
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+#map {
+    height: 75vh;
+    min-height: 450px;
+    background: #dce5e8;
+}
+
+.legend {
+    height: 14px;
+    border-radius: 4px;
+    margin-top: 12px;
+}
+
+.legend-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.stat {
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    color: var(--accent);
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+footer {
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    #map { height: 60vh; }
+    .stats { grid-template-columns: 1fr; }
+}
+
+/* Independent sidebar scrolling */
+@media(min-width: 761px) {
+
+    .layout {
+        grid-template-columns: 320px minmax(0, 1fr);
+        height: 75vh;
+        min-height: 450px;
+        overflow: hidden;
+    }
+
+    aside {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #34505d #192c3b;
+    }
+
+    #map {
+        height: 100%;
+        min-height: 0;
+        width: 100%;
+    }
+}
+
+.leaflet-image-layer {
+    image-rendering: pixelated;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">GEOSPATIAL DATA SCIENCE / PROJECT 06</div>
+    <h1>Darmstadt Earth Observation Explorer</h1>
+    <p>Interactive multi-temporal environmental monitoring |
+    Sentinel-2 L2A | 2019–2025</p>
+<p><a style="color:#8cddd0" href="../index.html">← Project overview</a> · <a style="color:#8cddd0" href="../reports/research_report.html">Research report</a></p>
+</header>
+
+<div class="layout">
+
+<aside>
+    <h3>Spatial Explorer</h3>
+
+    <label for="type">Data layer</label>
+    <select id="type">
+        <option value="rgb">True Color (RGB)</option>
+        <option value="ndvi">Vegetation Index (NDVI)</option>
+        <option value="ndbi">Built-up Index (NDBI)</option>
+        <option value="delta_ndvi">NDVI Change</option>
+        <option value="delta_ndbi">NDBI Change</option>
+    </select>
+
+    <label for="time">Observation / Period</label>
+    <select id="time"></select>
+
+    <label for="opacity">
+        Layer opacity: <span id="opacityValue">100%</span>
+    </label>
+    <input type="range" id="opacity" min="0" max="100" value="100">
+
+    <label>
+        <input type="checkbox" id="boundary" checked>
+        Municipal boundary
+    </label>
+
+    <div id="legendPanel">
+        <label>Spectral index scale</label>
+        <div id="legend" class="legend"></div>
+
+        <div class="legend-values">
+            <span id="minValue"></span>
+            <span>0</span>
+            <span id="maxValue"></span>
+        </div>
+    </div>
+
+    <p id="description"></p>
+
+    <button id="reset">Reset map extent</button>
+
+    <h4>Map coordinates</h4>
+    <p id="coordinates">Click anywhere on the map.</p>
+
+    <p id="status">Loading data...</p>
+</aside>
+
+<div id="map"></div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <strong>121.284 km²</strong>
+        <span>Common observation area</span>
+    </div>
+
+    <div class="stat">
+        <strong>303,210</strong>
+        <span>Common valid pixels</span>
+    </div>
+
+    <div class="stat">
+        <strong>20 m</strong>
+        <span>Original analysis resolution</span>
+    </div>
+</div>
+
+<footer>
+    Data: Copernicus Sentinel-2 L2A, Earth Search.
+    Boundary: OpenStreetMap contributors.
+    Display CRS: EPSG:3857.
+    Source CRS: EPSG:32632.
+    Spectral changes do not independently confirm
+    permanent land-cover conversion.
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+async function init() {
+
+    const responses = await Promise.all([
+        fetch("data/layers.json"),
+        fetch("data/darmstadt_boundary.geojson")
+    ]);
+
+    if (responses.some(r => !r.ok)) {
+        throw new Error("Local data files could not be loaded.");
+    }
+
+    const [manifest, boundary] = await Promise.all(
+        responses.map(r => r.json())
+    );
+
+    const map = L.map("map", {
+        minZoom: 8,
+        maxZoom: 18
+    });
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }
+    ).addTo(map);
+
+    map.fitBounds(manifest.bounds);
+
+    L.control.scale({
+        imperial: false,
+        position: "bottomleft"
+    }).addTo(map);
+
+    const cityBoundary = L.geoJSON(boundary, {
+        style: {
+            color: "#243447",
+            weight: 2,
+            fillOpacity: 0,
+            dashArray: "5 4"
+        },
+        interactive: false
+    }).addTo(map);
+
+    let overlay = null;
+
+    const gradients = {
+        ndvi: "#8c510a,#dfc27d,#f6f5e9,#80cdc1,#01665e",
+        ndbi: "#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b",
+        delta_ndvi: "#8c2d04,#ec9d63,#f7f7f7,#80cdc1,#01665e",
+        delta_ndbi: "#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b"
+    };
+
+    const descriptions = {
+        rgb: "True-color multispectral satellite observation.",
+        ndvi: "Higher NDVI generally indicates greener vegetation.",
+        ndbi: "Higher NDBI indicates stronger built-up-like spectral characteristics, but is not a land-cover classification.",
+        delta_ndvi: "Difference between later and earlier NDVI observations. Positive values indicate increasing NDVI.",
+        delta_ndbi: "Difference between later and earlier NDBI observations. Positive values do not necessarily indicate new construction."
+    };
+
+    function updateTimeOptions() {
+
+        const change = $("type").value.startsWith("delta");
+
+        const values = change
+            ? ["2019_2023", "2023_2025", "2019_2025"]
+            : ["2019", "2023", "2025"];
+
+        $("time").innerHTML = "";
+
+        values.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value.replace("_", " – ");
+            $("time").appendChild(option);
+        });
+
+        $("time").value = values[values.length - 1];
+
+        updateLayer();
+    }
+
+    function updateLayer() {
+
+        const type = $("type").value;
+        const id = type + "_" + $("time").value;
+
+        const layer = manifest.layers.find(
+            item => item.id === id
+        );
+
+        if (!layer) {
+            $("status").textContent = "Layer not found.";
+            return;
+        }
+
+        if (overlay) map.removeLayer(overlay);
+
+        $("status").textContent = "Loading: " + layer.label;
+
+        overlay = L.imageOverlay(
+            layer.file,
+            manifest.bounds,
+            {
+                opacity: Number($("opacity").value) / 100,
+                alt: layer.label,
+                attribution: "Copernicus Sentinel-2"
+            }
+        );
+
+        overlay.on("load", () => {
+            $("status").textContent = "Active layer: " + layer.label;
+        });
+
+        overlay.on("error", () => {
+            $("status").textContent = "Image could not be loaded.";
+        });
+
+        overlay.addTo(map);
+
+        $("description").textContent = descriptions[type];
+
+        $("legendPanel").style.display =
+            type === "rgb" ? "none" : "block";
+
+        if (layer.limits) {
+            $("legend").style.background =
+                "linear-gradient(to right," + gradients[type] + ")";
+
+            $("minValue").textContent = layer.limits[0];
+            $("maxValue").textContent = "+" + layer.limits[1];
+        }
+    }
+
+    $("type").addEventListener("change", updateTimeOptions);
+    $("time").addEventListener("change", updateLayer);
+
+    $("opacity").addEventListener("input", event => {
+        const value = Number(event.target.value);
+        $("opacityValue").textContent = value + "%";
+        if (overlay) overlay.setOpacity(value / 100);
+    });
+
+    $("boundary").addEventListener("change", event => {
+        if (event.target.checked) {
+            cityBoundary.addTo(map);
+        } else {
+            map.removeLayer(cityBoundary);
+        }
+    });
+
+    $("reset").addEventListener("click", () => {
+        map.fitBounds(manifest.bounds);
+    });
+
+    map.on("click", event => {
+        $("coordinates").textContent =
+            "Latitude: " + event.latlng.lat.toFixed(6) +
+            " | Longitude: " + event.latlng.lng.toFixed(6);
+    });
+
+    setupPixelQuery(map, $);
+    $("type").value = "ndvi";
+    updateTimeOptions();
+    setupStudyStats($);
+}
+
+init().catch(error => {
+    $("status").textContent = error.message;
+    console.error(error);
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "crs": "EPSG:32632",
+  "width": 691,
+  "height": 879,
+  "left": 468220.0,
+  "top": 5533540.0,
+  "pixel_width": 20.0,
+  "pixel_height": 20.0,
+  "dtype": "float32",
+  "byte_order": "little",
+  "layers": {
+    "ndvi_2019": "data/query/ndvi_2019.bin",
+    "ndvi_2023": "data/query/ndvi_2023.bin",
+    "ndvi_2025": "data/query/ndvi_2025.bin",
+    "delta_ndvi_2019_2023": "data/query/delta_ndvi_2019_2023.bin",
+    "delta_ndvi_2023_2025": "data/query/delta_ndvi_2023_2025.bin",
+    "delta_ndvi_2019_2025": "data/query/delta_ndvi_2019_2025.bin",
+    "ndbi_2019": "data/query/ndbi_2019.bin",
+    "ndbi_2023": "data/query/ndbi_2023.bin",
+    "ndbi_2025": "data/query/ndbi_2025.bin",
+    "delta_ndbi_2019_2023": "data/query/delta_ndbi_2019_2023.bin",
+    "delta_ndbi_2023_2025": "data/query/delta_ndbi_2023_2025.bin",
+    "delta_ndbi_2019_2025": "data/query/delta_ndbi_2019_2025.bin"
+  }
+}

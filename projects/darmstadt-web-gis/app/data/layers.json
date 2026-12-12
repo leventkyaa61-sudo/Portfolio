@@ -1,0 +1,143 @@
+{
+  "display_crs": "EPSG:3857",
+  "source_crs": "EPSG:32632",
+  "source_resolution_m": 20,
+  "bounds": [
+    [
+      49.795277578457544,
+      8.556988270971623
+    ],
+    [
+      49.953943587891615,
+      8.750490301490592
+    ]
+  ],
+  "layers": [
+    {
+      "id": "rgb_2019",
+      "label": "True Color 2019",
+      "file": "assets/rgb_2019.png",
+      "limits": null
+    },
+    {
+      "id": "ndvi_2019",
+      "label": "NDVI 2019",
+      "file": "assets/ndvi_2019.png",
+      "limits": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "ndbi_2019",
+      "label": "NDBI 2019",
+      "file": "assets/ndbi_2019.png",
+      "limits": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "rgb_2023",
+      "label": "True Color 2023",
+      "file": "assets/rgb_2023.png",
+      "limits": null
+    },
+    {
+      "id": "ndvi_2023",
+      "label": "NDVI 2023",
+      "file": "assets/ndvi_2023.png",
+      "limits": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "ndbi_2023",
+      "label": "NDBI 2023",
+      "file": "assets/ndbi_2023.png",
+      "limits": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "rgb_2025",
+      "label": "True Color 2025",
+      "file": "assets/rgb_2025.png",
+      "limits": null
+    },
+    {
+      "id": "ndvi_2025",
+      "label": "NDVI 2025",
+      "file": "assets/ndvi_2025.png",
+      "limits": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "ndbi_2025",
+      "label": "NDBI 2025",
+      "file": "assets/ndbi_2025.png",
+      "limits": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "delta_ndvi_2019_2023",
+      "label": "NDVI Change 2019-2023",
+      "file": "assets/delta_ndvi_2019_2023.png",
+      "limits": [
+        -0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "delta_ndbi_2019_2023",
+      "label": "NDBI Change 2019-2023",
+      "file": "assets/delta_ndbi_2019_2023.png",
+      "limits": [
+        -0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "delta_ndvi_2023_2025",
+      "label": "NDVI Change 2023-2025",
+      "file": "assets/delta_ndvi_2023_2025.png",
+      "limits": [
+        -0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "delta_ndbi_2023_2025",
+      "label": "NDBI Change 2023-2025",
+      "file": "assets/delta_ndbi_2023_2025.png",
+      "limits": [
+        -0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "delta_ndvi_2019_2025",
+      "label": "NDVI Change 2019-2025",
+      "file": "assets/delta_ndvi_2019_2025.png",
+      "limits": [
+        -0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "delta_ndbi_2019_2025",
+      "label": "NDBI Change 2019-2025",
+      "file": "assets/delta_ndbi_2019_2025.png",
+      "limits": [
+        -0.5,
+        0.5
+      ]
+    }
+  ]
+}
